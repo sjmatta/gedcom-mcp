@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **GEDCOM MCP Server** — a Python FastMCP server that exposes a genealogy database (a GEDCOM file) to AI assistants over the Model Context Protocol. It parses the `.ged` once at startup, builds in-memory indexes, and layers evidence-preserving reads, hybrid semantic search, GIS search, opt-in versioned writes and a research ledger on top.
 
-Interface **v2.0** advertises **9 tools read-only, or 13 with writes enabled**; about twenty specialized tools are discovered on demand. There are **6 MCP resources**. Requires Python 3.14 (`.python-version`; torch has no 3.15 wheels yet). Production tree: ~20K individuals, served over authenticated HTTP to ChatGPT, where an always-on OpenAI Dot uses it. See `API.md`, `WRITES.md`, `RESEARCH_TOOLS.md`, `SEMANTIC_SEARCH.md` and `deploy/README.md`; they are the detailed references and should be kept current.
+Interface **v2.0** advertises **9 tools read-only, or 13 with writes enabled**; about twenty specialized tools are discovered on demand. There are **6 MCP resources**. Requires Python 3.15 (`.python-version`). Production tree: ~20K individuals, served over authenticated HTTP to ChatGPT, where an always-on OpenAI Dot uses it. See `API.md`, `WRITES.md`, `RESEARCH_TOOLS.md`, `SEMANTIC_SEARCH.md` and `deploy/README.md`; they are the detailed references and should be kept current.
 
 ## Layered Architecture
 
@@ -67,7 +67,7 @@ Derived caches (semantic index, geocache) sit beside the GEDCOM or in `GEDCOM_CA
 ## Development Commands
 
 ```bash
-uv sync                  # Install dependencies (Python 3.14)
+uv sync                  # Install dependencies (Python 3.15)
 uv run poe test          # pytest
 uv run poe lint          # ruff
 uv run poe format        # ruff format
@@ -80,7 +80,7 @@ uv run pytest tests/test_writes.py -v
 
 ## Code Quality
 
-Ruff (`line-length=100`, py314, rules E,F,I,N,W,UP,B,C4,SIM), mypy (`check_untyped_defs`), deptry, pre-commit (ruff + mypy; pytest on pre-push), GitHub Actions CI on Python 3.14. Renovate keeps the Docker Python image below 3.15 until torch ships wheels.
+Ruff (`line-length=100`, py315, rules E,F,I,N,W,UP,B,C4,SIM), mypy (`check_untyped_defs`), deptry, pre-commit (ruff + mypy; pytest on pre-push), GitHub Actions CI on Python 3.15. Renovate keeps the Docker Python image on 3.15 pending wheel compatibility checks for the next minor release.
 
 ## Testing
 

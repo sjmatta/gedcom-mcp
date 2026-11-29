@@ -5,10 +5,10 @@
   ],
   "packageRules": [
     {
-      "description": "Stay on Python 3.14 until the locked torch publishes wheels for newer Python",
+      "description": "Review PyTorch CPU wheel support before upgrading the Python minor version",
       "matchDatasources": ["docker"],
       "matchDepNames": ["python"],
-      "allowedVersions": "<3.15"
+      "allowedVersions": "<3.16"
     }
   ]
 }

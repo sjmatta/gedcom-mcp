@@ -21,8 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Pin Python 3.14 for local development and the Docker image; locked torch has no
-  Python 3.15 wheels. Renovate no longer proposes Python 3.15 images.
+- Require Python 3.15 for development, CI and the Docker image. Refresh runtime
+  and development dependencies, including PyTorch 2.15 with CPU wheels on Linux.
 
 ### Fixed
 
