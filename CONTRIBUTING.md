@@ -6,7 +6,7 @@ Thank you for your interest in contributing! This document provides guidelines f
 
 ### Prerequisites
 
-- Python 3.14
+- Python 3.15
 - [uv](https://docs.astral.sh/uv/) package manager
 
 ### Installation

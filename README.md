@@ -54,6 +54,8 @@ Requires Phoenix server running (see `.env.example` and `docker-compose.yml`).
 
 ## Installation
 
+The current source requires Python 3.15 or later.
+
 ### Using uvx (recommended, no install needed)
 
 ```bash
